@@ -1,0 +1,17 @@
+PETROL_FACTOR = 0.21
+DIESEL_FACTOR = 0.17
+EV_FACTOR = 0.08
+BUS_FACTOR = 0.05
+BIKE_FACTOR = 0
+WALK_FACTOR = 0
+
+ELECTRICITY_FACTOR = 0.82
+
+SHOPPING_FACTORS = {
+    "groceries": 1.2,
+    "clothes": 3.5,
+    "electronics": 6.0,
+    "none": 0
+}
+
+BASELINE_DAILY = 400

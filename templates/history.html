@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSphere — History</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body { background: #faf7f2; color: #1a1a14; font-family: 'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height: 1.65; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    h1,h2,h3 { font-family: Georgia,'Times New Roman',serif; color: #2d4a2e; line-height: 1.2; }
+    h1 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 700; }
+    p  { color: #5a5548; }
+
+    .navbar { background: rgba(250,247,242,0.97); border-bottom: 1px solid #e8e0d4; position: sticky; top: 0; z-index: 100; padding: 0 40px; height: 66px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: Georgia,serif; font-size: 1.4rem; font-weight: 700; color: #2d4a2e; }
+    .brand-icon { width: 32px; height: 32px; background: #2d4a2e; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .brand em { font-style: normal; color: #5a7a5c; }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-link { padding: 7px 13px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: #5a5548; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+    .nav-link:hover,.nav-link.active { color: #2d4a2e; background: #e8f0e8; font-weight: 600; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-avatar { width: 33px; height: 33px; border-radius: 50%; background: #c2d5c3; border: 2px solid #ddd6c8; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: #2d4a2e; }
+    .nav-uname { font-size: 0.83rem; font-weight: 600; color: #2d4a2e; }
+    .nav-urole { font-size: 0.68rem; color: #8a8070; }
+    .nav-out { padding: 6px 13px; border-radius: 6px; background: transparent; border: 1px solid #ddd6c8; font-size: 0.78rem; color: #5a5548; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; }
+    .nav-out:hover { background: #fdecea; color: #c0392b; border-color: #f0b0a0; }
+
+    .page-hero { background: linear-gradient(135deg, #f3ede2 0%, #d4ead5 60%, #e8f0e8 100%); border-bottom: 1px solid #ddd6c8; padding: 36px 40px 30px; }
+    .page-hero p { font-size: 0.93rem; color: #5a5548; margin-top: 6px; }
+
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 40px; }
+
+    .sec-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #5a7a5c; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .sec-label::after { content: ''; flex: 1; height: 1px; background: #e8e0d4; }
+
+    .stat-strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat-box { background: #f3ede2; border: 1px solid #e8e0d4; border-radius: 10px; padding: 16px 12px; text-align: center; }
+    .stat-v { font-family: Georgia,serif; font-size: 1.7rem; font-weight: 700; color: #2d4a2e; line-height: 1; }
+    .stat-l { font-size: 0.67rem; color: #8a8070; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .chart-card { background: #fff; border: 1px solid #e8e0d4; border-radius: 16px; padding: 22px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(90,80,60,0.07); }
+    .chart-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+    .chart-actions { display: flex; gap: 8px; }
+    .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 8px; background: #f3ede2; border: 1px solid #e8e0d4; font-size: 0.78rem; font-weight: 600; color: #5a5548; cursor: pointer; transition: all 0.2s; }
+    .action-btn:hover { background: #e8f0e8; border-color: #c2d5c3; color: #2d4a2e; }
+    .action-btn.danger:hover { background: #fdecea; border-color: #f0b0a0; color: #c0392b; }
+    .chart-bars { height: 110px; display: flex; align-items: flex-end; gap: 5px; }
+    .cb-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .cb-val { font-size: 0.6rem; color: #8a8070; }
+    .cb-bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; transition: height 0.6s ease; }
+    .cb-lbl { font-size: 0.6rem; color: #8a8070; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .filter-lbl { font-size: 0.76rem; color: #8a8070; font-weight: 600; }
+    .filter-btn { padding: 5px 14px; border-radius: 99px; border: 1.5px solid #e8e0d4; background: #fff; font-size: 0.79rem; font-weight: 600; color: #8a8070; cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover,.filter-btn.active { background: #e8f0e8; border-color: #6fa86f; color: #2d4a2e; }
+    .filter-count { font-size: 0.78rem; color: #8a8070; margin-left: auto; }
+
+    .table-wrap { border-radius: 14px; border: 1px solid #e8e0d4; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th { padding: 11px 14px; text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: #8a8070; font-weight: 700; background: #f3ede2; border-bottom: 1px solid #e8e0d4; }
+    td { padding: 12px 14px; border-bottom: 1px solid #e8e0d4; font-size: 0.86rem; color: #1a1a14; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #faf7f2; }
+
+    .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
+    .bg { background: #e8f4e8; color: #2d6a2e; }
+    .by { background: #fef3e2; color: #c47c2a; }
+    .br { background: #fdecea; color: #c0392b; }
+    .gb { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+    .gA { background: #e8f4e8; color: #2d6a2e; }
+    .gB { background: #d8f0e0; color: #3a8a4a; }
+    .gC { background: #fef3e2; color: #c47c2a; }
+    .gD { background: #fdecea; color: #c0392b; }
+
+    .empty-state { text-align: center; padding: 56px 20px; background: #fff; border: 1px solid #e8e0d4; border-radius: 14px; }
+    .es-ico { font-size: 4rem; opacity: 0.22; margin-bottom: 14px; }
+    .empty-state h3 { color: #8a8070; margin-bottom: 6px; }
+    .empty-state p { font-size: 0.84rem; color: #c8bfb0; }
+    .btn-go { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 10px 22px; background: #2d4a2e; color: #fff; border-radius: 10px; font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 960px) { .wrap { padding: 20px; } .navbar { padding: 0 20px; } .page-hero { padding: 24px 20px; } }
+    @media (max-width: 600px) { .nav-links { display: none; } .stat-strip { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="dashboard.html">
+    <div class="brand-icon">🌱</div>
+    Eco<em>Sphere</em>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html">🏠 Dashboard</a>
+    <a class="nav-link" href="rewards.html">🏅 Rewards</a>
+    <a class="nav-link active" href="history.html">📋 History</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-avatar" id="nav-initials">?</div>
+    <div>
+      <div class="nav-uname" id="nav-name">Loading…</div>
+      <div class="nav-urole">Eco Member</div>
+    </div>
+    <a href="#" class="nav-out" onclick="signOut()">Sign out</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>📋 Analysis <em style="font-style:italic;color:#5a7a5c;">History</em></h1>
+  <p>All your past carbon analyses — track trends and see your progress over time.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="stat-strip">
+    <div class="stat-box"><div class="stat-v" id="st-total">0</div><div class="stat-l">Total analyses</div></div>
+    <div class="stat-box"><div class="stat-v" id="st-avg">—</div><div class="stat-l">Avg emission (kg)</div></div>
+    <div class="stat-box"><div class="stat-v" id="st-best">—</div><div class="stat-l">Best (kg)</div></div>
+    <div class="stat-box"><div class="stat-v" id="st-saved">0</div><div class="stat-l">Total CO₂ saved</div></div>
+    <div class="stat-box"><div class="stat-v" id="st-pts" style="color:#c47c2a;">0</div><div class="stat-l">Total green pts</div></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-top">
+      <div class="sec-label" style="margin-bottom:0;">Emission trend (last 10)</div>
+      <div class="chart-actions">
+        <button class="action-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="action-btn danger" onclick="clearAll()">🗑 Clear all</button>
+      </div>
+    </div>
+    <div class="chart-bars" id="chart"></div>
+  </div>
+
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+    <div class="filter-bar" style="margin-bottom:0;flex:1;">
+      <span class="filter-lbl">Filter:</span>
+      <button class="filter-btn active" onclick="filterBy('all',this)">All</button>
+      <button class="filter-btn" onclick="filterBy('Low Emission',this)">🟢 Low</button>
+      <button class="filter-btn" onclick="filterBy('Moderate Emission',this)">🟡 Moderate</button>
+      <button class="filter-btn" onclick="filterBy('High Emission',this)">🔴 High</button>
+    </div>
+    <span class="filter-count" id="f-count"></span>
+  </div>
+
+  <div id="table-wrap"></div>
+
+</div>
+
+<script>
+  let ALL = [];
+  let currentUser = null;
+
+  // Auth guard
+  currentUser = JSON.parse(localStorage.getItem('eco_current_user') || 'null');
+  if (!currentUser) { window.location.href = 'index.html'; }
+  else {
+    document.getElementById('nav-initials').textContent = currentUser.initials || '?';
+    document.getElementById('nav-name').textContent = currentUser.firstName + (currentUser.lastName ? ' ' + currentUser.lastName : '');
+  }
+
+  function signOut() {
+    localStorage.removeItem('eco_current_user');
+    window.location.href = 'index.html';
+  }
+
+  function getHistoryKey() { return `eco_history_${currentUser.email}`; }
+  function getPointsKey()  { return `eco_total_points_${currentUser.email}`; }
+
+  function init() {
+    ALL = JSON.parse(localStorage.getItem(getHistoryKey()) || '[]');
+    renderStats();
+    renderChart();
+    renderTable(ALL);
+  }
+
+  function renderStats() {
+    const n = ALL.length;
+    const avg  = n ? (ALL.reduce((s,h) => s + h.predicted_emission, 0) / n).toFixed(1) : '—';
+    const best = n ? Math.min(...ALL.map(h => h.predicted_emission)).toFixed(1) : '—';
+    const saved = ALL.reduce((s,h) => s + (h.carbon_saved || 0), 0).toFixed(1);
+    const pts = parseInt(localStorage.getItem(getPointsKey()) || '0');
+    document.getElementById('st-total').textContent = n;
+    document.getElementById('st-avg').textContent   = avg;
+    document.getElementById('st-best').textContent  = best;
+    document.getElementById('st-saved').textContent = saved;
+    document.getElementById('st-pts').textContent   = pts.toLocaleString();
+  }
+
+  function renderChart() {
+    const recent = ALL.slice(0, 10).reverse();
+    const max = Math.max(...recent.map(h => h.predicted_emission), 1);
+    const chart = document.getElementById('chart');
+    if (!recent.length) {
+      chart.innerHTML = '<p style="color:#c8bfb0;font-size:.85rem;margin:auto;">No data yet — run your first analysis!</p>';
+      return;
+    }
+    chart.innerHTML = recent.map(h => {
+      const pct = Math.round((h.predicted_emission / max) * 100);
+      const date = new Date(h.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const col = h.impact_level?.includes('Low') ? '#6fa86f' : h.impact_level?.includes('Moderate') ? '#c47c2a' : '#c0392b';
+      return `<div class="cb-wrap">
+        <div class="cb-val">${h.predicted_emission.toFixed(0)}</div>
+        <div class="cb-bar" style="height:${pct}%;background:linear-gradient(to top,${col},${col}88);" title="${h.predicted_emission} kg CO₂"></div>
+        <div class="cb-lbl">${date}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderTable(data) {
+    document.getElementById('f-count').textContent = `${data.length} record${data.length !== 1 ? 's' : ''}`;
+    if (!data.length) {
+      document.getElementById('table-wrap').innerHTML = `<div class="empty-state">
+        <div class="es-ico">📋</div>
+        <h3>No analyses yet</h3>
+        <p>Head to the dashboard and run your first carbon footprint analysis!</p>
+        <a href="dashboard.html" class="btn-go">🌍 Start Analysis</a>
+      </div>`;
+      return;
+    }
+    const ic = l => l?.includes('Low') ? 'bg' : l?.includes('Moderate') ? 'by' : 'br';
+    const gc = g => 'g' + (g || 'B');
+    document.getElementById('table-wrap').innerHTML = `<div class="table-wrap"><table>
+      <thead><tr>
+        <th>Date</th><th>Emission (kg)</th><th>Grade</th><th>Impact</th>
+        <th>Distance</th><th>Electricity</th><th>Points</th><th>CO₂ saved</th><th>Cluster</th>
+      </tr></thead>
+      <tbody>${data.map(h => {
+        const d = new Date(h.date);
+        const date = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const time = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        return `<tr>
+          <td><div style="font-weight:600;font-size:.85rem;">${date}</div><div style="font-size:.72rem;color:#8a8070;">${time}</div></td>
+          <td><span style="font-family:monospace;font-weight:700;font-size:.93rem;color:#2d4a2e;">${(h.predicted_emission||0).toFixed(1)}</span></td>
+          <td><span class="gb ${gc(h.eco_grade)}">${h.eco_grade||'—'}</span></td>
+          <td><span class="badge ${ic(h.impact_level)}">${h.impact_level||'—'}</span></td>
+          <td style="font-size:.82rem;color:#5a5548;">${h.distance_km != null ? h.distance_km + ' km' : '—'}</td>
+          <td style="font-size:.82rem;color:#5a5548;">${h.electricity_kwh != null ? h.electricity_kwh + ' kWh' : '—'}</td>
+          <td style="font-family:monospace;font-size:.82rem;color:#c47c2a;font-weight:600;">${(h.green_points||0).toLocaleString()}</td>
+          <td style="font-family:monospace;font-size:.82rem;color:#2d6a2e;">${(h.carbon_saved||0).toFixed(1)}</td>
+          <td style="font-size:.76rem;color:#8a8070;">${h.cluster_group||'—'}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>`;
+  }
+
+  function filterBy(level, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTable(level === 'all' ? ALL : ALL.filter(h => h.impact_level === level));
+  }
+
+  function clearAll() {
+    if (!confirm('Clear all your history? This cannot be undone.')) return;
+    localStorage.removeItem(getHistoryKey());
+    localStorage.removeItem(getPointsKey());
+    ALL = [];
+    renderStats();
+    renderChart();
+    renderTable(ALL);
+  }
+
+  function exportCSV() {
+    if (!ALL.length) { alert('No data to export.'); return; }
+    const hdr = ['Date','Emission_kg','Grade','Impact','Distance_km','Electricity_kWh','Shopping','Green_points','CO2_saved','Cluster'];
+    const rows = ALL.map(h => [
+      new Date(h.date).toLocaleString('en-IN'),
+      h.predicted_emission, h.eco_grade, h.impact_level,
+      h.distance_km, h.electricity_kwh, h.shopping_amount,
+      h.green_points, h.carbon_saved, h.cluster_group
+    ].join(','));
+    const csv = [hdr.join(','), ...rows].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = `ecosphere_history_${currentUser.firstName}.csv`;
+    a.click();
+  }
+
+  init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSphere — Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: #faf7f2; color: #1a1a14; font-family: 'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height: 1.65; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    input, select { font-family: inherit; }
+    h1,h2,h3,h4 { font-family: Georgia,'Times New Roman',serif; line-height: 1.2; color: #2d4a2e; }
+    h1 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 700; }
+    h3 { font-size: 1.1rem; font-weight: 600; }
+    p { color: #5a5548; }
+
+    /* NAVBAR */
+    .navbar { background: rgba(250,247,242,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid #e8e0d4; position: sticky; top: 0; z-index: 100; padding: 0 40px; height: 66px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: Georgia,serif; font-size: 1.4rem; font-weight: 700; color: #2d4a2e; }
+    .brand-icon { width: 32px; height: 32px; background: #2d4a2e; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .brand em { font-style: normal; color: #5a7a5c; }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-link { padding: 7px 13px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: #5a5548; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+    .nav-link:hover, .nav-link.active { color: #2d4a2e; background: #e8f0e8; font-weight: 600; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-avatar { width: 33px; height: 33px; border-radius: 50%; background: #c2d5c3; border: 2px solid #ddd6c8; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: #2d4a2e; }
+    .nav-uname { font-size: 0.83rem; font-weight: 600; color: #2d4a2e; }
+    .nav-urole { font-size: 0.68rem; color: #8a8070; }
+    .nav-out { padding: 6px 13px; border-radius: 6px; background: transparent; border: 1px solid #ddd6c8; font-size: 0.78rem; color: #5a5548; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; }
+    .nav-out:hover { background: #fdecea; color: #c0392b; border-color: #f0b0a0; }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, #f3ede2 0%, #d4ead5 60%, #e8f0e8 100%); border-bottom: 1px solid #ddd6c8; padding: 36px 40px 30px; }
+    .page-hero p { font-size: 0.93rem; color: #5a5548; margin-top: 6px; }
+
+    /* MAIN GRID */
+    .dash-grid { display: grid; grid-template-columns: 380px 1fr; gap: 24px; padding: 28px 40px; max-width: 1280px; margin: 0 auto; }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 0; }
+
+    /* IMAGE-STYLE INPUT CARDS */
+    .input-card {
+      background: #fff;
+      border: 1.5px solid #dde8dd;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-card:focus-within {
+      border-color: #6fa86f;
+      box-shadow: 0 0 0 3px rgba(111,168,111,0.1);
+    }
+    .input-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .input-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Consolas','Courier New', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #2d4a2e;
+    }
+    .input-card-title .ico { font-size: 0.95rem; }
+    .input-card-range {
+      font-family: 'Consolas','Courier New', monospace;
+      font-size: 0.72rem;
+      color: #5a7a5c;
+      background: #e8f0e8;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .input-card-desc {
+      font-size: 0.79rem;
+      color: #5a7a5c;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      font-family: 'Consolas','Courier New', monospace;
+    }
+    .field-input {
+      width: 100%;
+      background: #f3f8f3;
+      border: 1.5px solid #c8ddc8;
+      border-radius: 10px;
+      color: #1a1a14;
+      font-size: 0.93rem;
+      font-family: 'Consolas','Courier New', monospace;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .field-input:focus { border-color: #5a7a5c; background: #fff; box-shadow: 0 0 0 3px rgba(90,122,92,0.11); }
+    .field-input::placeholder { color: #a8bfa8; }
+    .field-select {
+      width: 100%;
+      background: #f3f8f3;
+      border: 1.5px solid #c8ddc8;
+      border-radius: 10px;
+      color: #1a1a14;
+      font-size: 0.9rem;
+      font-family: 'Consolas','Courier New', monospace;
+      padding: 11px 36px 11px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8070' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-color: #f3f8f3;
+      cursor: pointer;
+    }
+    .field-select:focus { border-color: #5a7a5c; background-color: #fff; box-shadow: 0 0 0 3px rgba(90,122,92,0.11); }
+
+    /* Submit card */
+    .submit-card { background: #2d4a2e; border-radius: 16px; padding: 22px; text-align: center; position: relative; overflow: hidden; margin-top: 6px; }
+    .submit-card::before { content: '🌿'; position: absolute; font-size: 5.5rem; right: -8px; bottom: -12px; opacity: 0.07; pointer-events: none; }
+    .submit-card h3 { color: #fff; margin-bottom: 5px; font-size: 1.05rem; }
+    .submit-card p { color: #c2d5c3; font-size: 0.8rem; margin-bottom: 14px; }
+    .btn-calc { background: #fff; color: #2d4a2e; font-weight: 700; width: 100%; padding: 12px; border-radius: 10px; border: none; font-size: 0.93rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    .btn-calc:hover { background: #faf7f2; transform: translateY(-1px); }
+
+    .info-note { font-size: 0.7rem; color: #8a8070; text-align: center; margin-top: 10px; background: #f3ede2; border: 1px solid #e8e0d4; border-radius: 6px; padding: 7px 10px; }
+
+    /* RESULT PANEL */
+    .result-panel { display: flex; flex-direction: column; gap: 18px; }
+
+    .placeholder { min-height: 400px; background: #fff; border: 1px solid #e8e0d4; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; box-shadow: 0 2px 8px rgba(90,80,60,0.07); }
+    .ph-icon { font-size: 5rem; opacity: 0.2; }
+    .placeholder h3 { color: #8a8070; font-family: Georgia,serif; }
+    .placeholder p { font-size: 0.85rem; color: #c8bfb0; max-width: 260px; }
+
+    .emission-hero { background: linear-gradient(135deg, #2d4a2e 0%, #3d6640 100%); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; display: none; }
+    .emission-hero::before { content: '♻'; position: absolute; font-size: 9rem; right: -10px; top: -20px; opacity: 0.05; pointer-events: none; }
+    .em-val { font-family: Georgia,serif; font-size: 3rem; font-weight: 700; color: #fff; line-height: 1; }
+    .em-unit { font-size: 0.88rem; color: #c2d5c3; margin-top: 4px; }
+    .em-badges { display: flex; gap: 8px; margin-top: 13px; flex-wrap: wrap; }
+    .eco-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 99px; font-size: 0.76rem; font-weight: 600; }
+    .eco-badge-g { background: rgba(255,255,255,0.13); color: #a8e6a8; border: 1px solid rgba(168,230,168,0.28); }
+    .eco-badge-y { background: rgba(255,200,80,0.13); color: #ffd580; border: 1px solid rgba(255,200,80,0.28); }
+    .eco-badge-r { background: rgba(255,100,80,0.13); color: #ffb0a0; border: 1px solid rgba(255,100,80,0.28); }
+    .grade-circle { width: 56px; height: 56px; border-radius: 50%; position: absolute; right: 24px; top: 24px; display: flex; align-items: center; justify-content: center; font-family: Georgia,serif; font-size: 1.6rem; font-weight: 700; }
+    .gA { background: rgba(100,230,130,0.18); color: #80f0a0; border: 2px solid rgba(100,230,130,0.35); }
+    .gB { background: rgba(130,200,160,0.18); color: #9fd8b8; border: 2px solid rgba(130,200,160,0.35); }
+    .gC { background: rgba(251,191,36,0.18); color: #ffd566; border: 2px solid rgba(251,191,36,0.35); }
+    .gD { background: rgba(248,100,80,0.18); color: #ffb0a0; border: 2px solid rgba(248,100,80,0.35); }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; display: none; }
+    .stat-box { background: #f3ede2; border: 1px solid #e8e0d4; border-radius: 10px; padding: 16px 12px; text-align: center; }
+    .stat-val { font-family: Georgia,serif; font-size: 1.7rem; font-weight: 700; color: #2d4a2e; line-height: 1; }
+    .stat-lbl { font-size: 0.67rem; color: #8a8070; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .breakdown-card { background: #fff; border: 1px solid #e8e0d4; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(90,80,60,0.07); display: none; }
+    .sec-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #5a7a5c; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .sec-label::after { content: ''; flex: 1; height: 1px; background: #e8e0d4; }
+    .bar-list { display: flex; flex-direction: column; gap: 13px; }
+    .bar-row { display: block; }
+    .bar-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .bar-lbl { font-size: 0.82rem; font-weight: 600; color: #1a1a14; }
+    .bar-v { font-family: monospace; font-size: 0.78rem; color: #5a5548; }
+    .prog { height: 7px; background: #ece4d5; border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#6fa86f,#5a7a5c); transition: width 1s ease; }
+    .prog-fill.warn { background: linear-gradient(90deg,#c47c2a,#e8a030); }
+    .prog-fill.bad  { background: linear-gradient(90deg,#c0392b,#e04040); }
+
+    .sugg-card { background: #fff; border: 1px solid #e8e0d4; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(90,80,60,0.07); display: none; }
+    .sugg-list { display: flex; flex-direction: column; gap: 10px; }
+    .sugg-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; background: #e8f0e8; border: 1px solid #c2d5c3; }
+    .sugg-ico { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+    .sugg-txt { font-size: 0.86rem; color: #2d4a2e; font-weight: 500; }
+
+    .cta-row { display: none; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 22px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .btn-p { background: #2d4a2e; color: #fff; }
+    .btn-p:hover { background: #4a7a4b; transform: translateY(-1px); }
+    .btn-s { background: #e8f0e8; color: #2d4a2e; border: 1px solid #c2d5c3; }
+    .btn-s:hover { background: #d4ead5; }
+    .btn-o { background: transparent; color: #2d4a2e; border: 1.5px solid #ddd6c8; }
+    .btn-o:hover { background: #f3ede2; }
+
+    #loading { display: none; position: fixed; inset: 0; background: rgba(250,247,242,0.85); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
+    body.loading #loading { display: flex; }
+    .spinner { width: 42px; height: 42px; border: 3px solid #ece4d5; border-top-color: #2d4a2e; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 960px) { .dash-grid { grid-template-columns: 1fr; padding: 20px; } .navbar { padding: 0 20px; } .page-hero { padding: 24px 20px; } }
+    @media (max-width: 600px) { .nav-links { display: none; } .stat-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p style="color:#2d4a2e;font-weight:600;font-size:0.9rem;">Analysing your footprint…</p>
+</div>
+
+<nav class="navbar">
+  <a class="brand" href="dashboard.html">
+    <div class="brand-icon">🌱</div>
+    Eco<em>Sphere</em>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="dashboard.html">🏠 Dashboard</a>
+    <a class="nav-link" href="rewards.html">🏅 Rewards</a>
+    <a class="nav-link" href="history.html">📋 History</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-avatar" id="nav-initials">?</div>
+    <div>
+      <div class="nav-uname" id="nav-name">Loading…</div>
+      <div class="nav-urole">Eco Member</div>
+    </div>
+    <a href="#" class="nav-out" onclick="signOut()">Sign out</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Carbon Footprint <em style="font-style:italic;color:#5a7a5c;">Calculator</em></h1>
+  <p>Enter your daily activities to get an AI-powered emission analysis and personalised suggestions.</p>
+</div>
+
+<div class="dash-grid">
+
+  <!-- LEFT: INPUT FORM -->
+  <div class="sidebar">
+
+
+    <!-- Daily Travel Distance -->
+    <div class="input-card">
+      <div class="input-card-header">
+        <div class="input-card-title"><span class="ico">🚗</span> Daily Travel Distance <span style="font-size:0.75rem;color:#8a8070;font-weight:400;">(km)</span></div>
+        <span class="input-card-range">Range: 0 – 500</span>
+      </div>
+      <div class="input-card-desc">Total km you travel daily using your primary transport mode.</div>
+      <input class="field-input" type="number" id="distance_km" min="0" max="500" value="" placeholder="e.g. 0" />
+    </div>
+
+    <!-- Transport Emission Factor -->
+    <div class="input-card">
+      <div class="input-card-header">
+        <div class="input-card-title"><span class="ico">⚙️</span> Transport Emission Factor</div>
+        <span class="input-card-range">Range: 0.0 – 0.3</span>
+      </div>
+      <div class="input-card-desc">CO₂ per km.&nbsp; Car (Petrol) ≈ 0.21 &nbsp;·&nbsp; Car (EV) ≈ 0.05 &nbsp;·&nbsp; Bus ≈ 0.089 &nbsp;·&nbsp; Train ≈ 0.041 &nbsp;·&nbsp; Bike/Walk = 0</div>
+      <select class="field-select" id="transport_type" onchange="document.getElementById('tf').value=this.value">
+        <option value="0.21">🚗 Car (Petrol) — 0.21 kg/km</option>
+        <option value="0.17">🚗 Car (Diesel) — 0.17 kg/km</option>
+        <option value="0.05">⚡ Electric Vehicle — 0.05 kg/km</option>
+        <option value="0.089">🚌 Bus — 0.089 kg/km</option>
+        <option value="0.041">🚆 Train — 0.041 kg/km</option>
+        <option value="0.255">✈️ Flight — 0.255 kg/km</option>
+        <option value="0.113">🏍️ Motorcycle — 0.113 kg/km</option>
+        <option value="0.0">🚲 Bicycle / Walk — 0 kg/km</option>
+      </select>
+      <input type="hidden" id="tf" value="0.21" />
+    </div>
+
+    <!-- Monthly Electricity Usage -->
+    <div class="input-card">
+      <div class="input-card-header">
+        <div class="input-card-title"><span class="ico">⚡</span> Monthly Electricity Usage <span style="font-size:0.75rem;color:#8a8070;font-weight:400;">(kWh)</span></div>
+        <span class="input-card-range">Range: 0 – 2000</span>
+      </div>
+      <div class="input-card-desc">Total electricity consumed this month. Check your utility bill for the exact figure.</div>
+      <input class="field-input" type="number" id="electricity_kwh" min="0" max="2000" value="" placeholder="e.g. 0" />
+    </div>
+
+    <!-- Monthly Shopping Spend -->
+    <div class="input-card">
+      <div class="input-card-header">
+        <div class="input-card-title"><span class="ico">🛍️</span> Monthly Shopping Spend <span style="font-size:0.75rem;color:#8a8070;font-weight:400;">(₹)</span></div>
+        <span class="input-card-range">Range: 0 – 1,00,000</span>
+      </div>
+      <div class="input-card-desc">Total money spent on all shopping categories combined this month.</div>
+      <input class="field-input" type="number" id="shopping_amount" min="0" value="" placeholder="e.g. 0" step="100" />
+    </div>
+
+    <!-- Shopping Emission Factor -->
+    <div class="input-card">
+      <div class="input-card-header">
+        <div class="input-card-title"><span class="ico">♻️</span> Shopping Emission Factor</div>
+        <span class="input-card-range">Range: 0.3 – 1.2</span>
+      </div>
+      <div class="input-card-desc">Carbon impact per ₹ spent.&nbsp; Fast Fashion ≈ 0.8 &nbsp;·&nbsp; Groceries ≈ 0.3 &nbsp;·&nbsp; Electronics ≈ 1.2 &nbsp;·&nbsp; Online Mixed ≈ 0.5</div>
+      <select class="field-select" id="shopping_type" onchange="document.getElementById('sf').value=this.value">
+        <option value="1.2">💻 Electronics — ≈ 1.2 (Very High)</option>
+        <option value="0.8">👗 Fast Fashion — ≈ 0.8 (High)</option>
+        <option value="0.5">📦 Online Mixed — ≈ 0.5 (Moderate)</option>
+        <option value="0.3" selected>🥦 Groceries — ≈ 0.3 (Low)</option>
+        <option value="0.25">🪑 Furniture — ≈ 0.25 (Low-Mod)</option>
+      </select>
+      <input type="hidden" id="sf" value="0.3" />
+    </div>
+
+    <div class="submit-card">
+      <h3>Ready to analyse?</h3>
+      <p>Our ML model will predict your carbon emission and cluster your usage profile.</p>
+      <button class="btn-calc" onclick="analyzeCarbon()">🌍 Calculate My Footprint</button>
+    </div>
+    <p class="info-note">🔒 Sent to FastAPI · Linear Regression + KMeans ML</p>
+  </div>
+
+  <!-- RIGHT: RESULT PANEL -->
+  <div class="result-panel">
+
+    <div class="placeholder" id="ph">
+      <div class="ph-icon">🌍</div>
+      <h3>Your results will appear here</h3>
+      <p>Fill in your daily activity details and click Calculate to see your carbon analysis.</p>
+    </div>
+
+    <div class="emission-hero" id="res-hero">
+      <div class="em-val" id="res-em">—</div>
+      <div class="em-unit">kg CO₂ equivalent · today's estimate</div>
+      <div class="em-badges" id="res-badges"></div>
+      <div class="grade-circle" id="res-grade"></div>
+    </div>
+
+    <div class="stat-grid" id="res-stats">
+      <div class="stat-box">
+        <div class="stat-val" id="rs-saved">—</div>
+        <div class="stat-lbl">kg CO₂ saved</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rs-pts" style="color:#c47c2a;">—</div>
+        <div class="stat-lbl">Green points</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rs-cluster" style="font-size:0.9rem;padding-top:4px;">—</div>
+        <div class="stat-lbl">User cluster</div>
+      </div>
+    </div>
+
+    <div class="breakdown-card" id="res-breakdown">
+      <div class="sec-label">Emission breakdown</div>
+      <div class="bar-list" id="res-bars"></div>
+    </div>
+
+    <div class="sugg-card" id="res-sugg">
+      <div class="sec-label">💡 Smart suggestions</div>
+      <div class="sugg-list" id="res-sugg-list"></div>
+    </div>
+
+    <div class="cta-row" id="res-cta">
+      <a href="rewards.html" class="btn btn-p">🏅 View Rewards</a>
+      <a href="history.html" class="btn btn-s">📋 See History</a>
+      <button class="btn btn-o" onclick="resetResult()">🔄 New Analysis</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const API = "";;
+
+  // Auth guard + load user
+  const user = JSON.parse(localStorage.getItem('eco_current_user') || 'null');
+  if (!user) { window.location.href = 'index.html'; }
+  else {
+    document.getElementById('nav-initials').textContent = user.initials || '?';
+    const fullName = user.firstName + (user.lastName ? ' ' + user.lastName : '');
+    document.getElementById('nav-name').textContent = fullName;
+  }
+
+  function signOut() {
+    localStorage.removeItem('eco_current_user');
+    window.location.href = 'index.html';
+  }
+
+  function resetResult() {
+    ['res-hero','res-stats','res-breakdown','res-sugg','res-cta'].forEach(id => {
+      document.getElementById(id).style.display = '';
+    });
+    document.getElementById('ph').style.display = '';
+  }
+
+  async function analyzeCarbon() {
+    const dist = parseFloat(document.getElementById('distance_km').value) || 0;
+    const tf   = parseFloat(document.getElementById('tf').value);
+    const elec = parseFloat(document.getElementById('electricity_kwh').value) || 0;
+    const shop = parseFloat(document.getElementById('shopping_amount').value) || 0;
+    const sf   = parseFloat(document.getElementById('sf').value);
+    const payload = { distance_km: dist, transport_factor: tf, electricity_kwh: elec, shopping_amount: shop, shopping_factor: sf };
+
+    document.body.classList.add('loading');
+
+    try {
+      const resp = await fetch(`${API}/carbon/analyze`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error(`Server responded with ${resp.status}`);
+      const data = await resp.json();
+      renderResult(data);
+      saveHistory({ ...payload, ...data, date: new Date().toISOString() });
+    } catch(err) {
+      alert(`❌ Backend unreachable.\n\nRun this in your EcoSphere folder:\nuvicorn main:app --reload --port 8001\n\nThen open via http://localhost:5500\n\nError: ${err.message}`);
+    } finally {
+      document.body.classList.remove('loading');
+    }
+  }
+
+  function renderResult(d) {
+    document.getElementById('ph').style.display = 'none';
+
+    // --- Emission Hero --- all values from backend only
+    const hero = document.getElementById('res-hero');
+    hero.style.display = 'block';
+    document.getElementById('res-em').textContent = d.predicted_emission.toFixed(1);
+    const gc = document.getElementById('res-grade');
+    gc.textContent = d.eco_grade;
+    gc.className = 'grade-circle g' + d.eco_grade;
+    const bc = d.impact_level.includes('Low') ? 'eco-badge-g' : d.impact_level.includes('Moderate') ? 'eco-badge-y' : 'eco-badge-r';
+    document.getElementById('res-badges').innerHTML =
+      `<span class="eco-badge ${bc}">${d.impact_level}</span>` +
+      `<span class="eco-badge eco-badge-g">🎯 ${d.dominant_emission_source} dominant</span>` +
+      `<span class="eco-badge eco-badge-g">👤 ${d.cluster_group}</span>`;
+
+    // --- Stats --- from backend only
+    document.getElementById('res-stats').style.display = 'grid';
+    document.getElementById('rs-saved').textContent   = d.carbon_saved.toFixed(1);
+    document.getElementById('rs-pts').textContent     = d.green_points.toLocaleString();
+    document.getElementById('rs-cluster').textContent = d.cluster_group.replace(' User', '');
+
+    // --- Breakdown bars --- from backend emission_breakdown object
+    document.getElementById('res-breakdown').style.display = 'block';
+    const breakdown = d.emission_breakdown;
+    const vals = [breakdown.transport, breakdown.electricity, breakdown.shopping];
+    const mx = Math.max(...vals, 0.01);
+    document.getElementById('res-bars').innerHTML = [
+      { lbl: '🚗 Transport',   val: breakdown.transport   },
+      { lbl: '⚡ Electricity', val: breakdown.electricity },
+      { lbl: '🛍️ Shopping',   val: breakdown.shopping    }
+    ].map(b => {
+      const pct = Math.round((b.val / mx) * 100);
+      const cls = pct === 100 ? 'bad' : pct > 60 ? 'warn' : '';
+      return `<div class="bar-row">
+        <div class="bar-hdr"><span class="bar-lbl">${b.lbl}</span><span class="bar-v">${b.val.toFixed(2)} kg CO₂</span></div>
+        <div class="prog"><div class="prog-fill ${cls}" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+
+    // --- Suggestions --- from backend only
+    document.getElementById('res-sugg').style.display = 'block';
+    document.getElementById('res-sugg-list').innerHTML = d.suggestions.map((s, i) =>
+      `<div class="sugg-item"><span class="sugg-ico">${i === 0 ? '🌱' : '💡'}</span><span class="sugg-txt">${s}</span></div>`
+    ).join('');
+
+    document.getElementById('res-cta').style.display = 'flex';
+    document.getElementById('res-cta').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function saveHistory(entry) {
+    const key = `eco_history_${user.email}`;
+    const h = JSON.parse(localStorage.getItem(key) || '[]');
+    h.unshift({ ...entry, id: Date.now() });
+    localStorage.setItem(key, JSON.stringify(h.slice(0, 50)));
+    const ptKey = `eco_total_points_${user.email}`;
+    const prev = parseInt(localStorage.getItem(ptKey) || '0');
+    localStorage.setItem(ptKey, prev + (entry.green_points || 0));
+  }
+</script>
+
+</body>
+</html>
