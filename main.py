@@ -16,4 +16,4 @@ app.add_middleware(
 app.include_router(carbon_router, prefix="/carbon")
 
 # Serve all HTML files from root folder
-app.mount("/", StaticFiles(directory=".", html=True), name="static")
+app.mount("/", StaticFiles(directory="templates", html=True), name="static")
